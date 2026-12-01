@@ -460,7 +460,7 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	p := strings.TrimPrefix(path.Clean(r.URL.Path), "/")
 	if p == "" || p == "." || p == "admin" || p == "auth/complete" || p == "terms" || p == "privacy" {
 		p = "index.html"
-	} else if !strings.HasPrefix(p, "assets/") {
+	} else if p != "robots.txt" && !strings.HasPrefix(p, "assets/") {
 		state(r).Status = 404
 		http.NotFound(w, r)
 		return
@@ -481,6 +481,8 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/css; charset=utf-8")
 	} else if strings.HasSuffix(p, ".html") {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	} else if p == "robots.txt" {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	}
 	if strings.HasPrefix(p, "assets/") {
 		if len(w.Header().Values("Set-Cookie")) > 0 {

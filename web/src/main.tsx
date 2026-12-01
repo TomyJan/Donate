@@ -16,6 +16,16 @@ import './styles/home.css';
 import './styles/admin.css';
 import './styles/app.css';
 
+for (const href of [
+  'https://cdn.amoe.cc/web-static/public/font/misans/misans.css',
+  'https://cdn.amoe.cc/web-static/public/font/sourcecodepro/sourcecodepro.css',
+]) {
+  const fontStylesheet = document.createElement('link');
+  fontStylesheet.rel = 'stylesheet';
+  fontStylesheet.href = href;
+  document.head.append(fontStylesheet);
+}
+
 const client = new QueryClient({
   defaultOptions: {
     queries: { retry: 1, staleTime: 15000, refetchOnWindowFocus: false },

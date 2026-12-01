@@ -121,6 +121,10 @@ func setup(t *testing.T) (*Server, http.Handler, *auth.Service) {
 }
 func TestAuthenticationBusinessCodesAndStaticBoundary(t *testing.T) {
 	s, h, a := setup(t)
+	s.Assets = fstest.MapFS{
+		"index.html": {Data: []byte("app")},
+		"robots.txt": {Data: []byte("User-agent: *\nAllow: /\n")},
+	}
 	c, e := a.LoginIdentity(context.Background(), auth.Identity{Provider: "oidc", Issuer: "test", Subject: "one"})
 	if e != nil {
 		t.Fatal(e)
@@ -161,6 +165,11 @@ func TestAuthenticationBusinessCodesAndStaticBoundary(t *testing.T) {
 	h.ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
 	if w.Code != 200 || w.Body.String() != "app" {
 		t.Fatal("home route", w.Code, w.Body.String())
+	}
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/robots.txt", nil))
+	if w.Code != 200 || w.Body.String() != "User-agent: *\nAllow: /\n" || w.Header().Get("Content-Type") != "text/plain; charset=utf-8" {
+		t.Fatal("robots.txt route", w.Code, w.Header(), w.Body.String())
 	}
 }
 func TestClientIPUsesOnlyConfiguredHeader(t *testing.T) {
