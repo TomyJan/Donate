@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { NavLink } from 'react-router';
 import { useApp } from '../app/context';
 import { LEGAL_VERSION } from '../lib/legal';
+import { setDescription } from '../lib/seo';
 import { legalDocuments } from './legal-content';
 import '../styles/legal.css';
 
@@ -11,12 +12,24 @@ export function LegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
   const title = t(kind);
   useEffect(() => {
     const previous = document.title;
+    const previousDescription =
+      document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.content ?? null;
     document.title = `${title} · ${t('donate')} TomyJan`;
+    setDescription(
+      lang === 'en'
+        ? kind === 'terms'
+          ? 'Terms for using the Donate site, accounts, donations, and payment processing.'
+          : 'Privacy information about data handled by the Donate site and its payment and login services.'
+        : kind === 'terms'
+          ? '了解 Donate 网站、账号、捐赠与支付服务的使用条款。'
+          : '了解 Donate 网站及其登录、支付服务如何处理相关信息。',
+    );
     window.scrollTo({ top: 0, behavior: 'instant' });
     return () => {
       document.title = previous;
+      setDescription(previousDescription);
     };
-  }, [title, t]);
+  }, [kind, lang, title, t]);
   return (
     <main className="legal-main">
       <article className="legal-paper">

@@ -424,6 +424,7 @@ export function Home() {
   );
   return (
     <main className="r-main">
+      <h1 className="d-sr">{t('donate')} TomyJan</h1>
       <section className="r-write">
         <div className="composer-body">{slip}</div>
       </section>

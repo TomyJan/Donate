@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"bytes"
 	"context"
 	"crypto/hmac"
 	"crypto/sha256"
@@ -458,9 +459,10 @@ func (l *limiter) allow(key string, n int, window time.Duration) bool {
 }
 func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	p := strings.TrimPrefix(path.Clean(r.URL.Path), "/")
+	routePath := p
 	if p == "" || p == "." || p == "admin" || p == "auth/complete" || p == "terms" || p == "privacy" {
 		p = "index.html"
-	} else if p != "robots.txt" && !strings.HasPrefix(p, "assets/") {
+	} else if p != "robots.txt" && p != "sitemap.xml" && p != "llms.txt" && !strings.HasPrefix(p, "assets/") {
 		state(r).Status = 404
 		http.NotFound(w, r)
 		return
@@ -475,6 +477,30 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	if p == "index.html" {
+		canonicalPath := "/"
+		switch routePath {
+		case "terms":
+			canonicalPath = "/" + routePath
+			b = bytes.Replace(b, []byte("<title>捐赠 TomyJan</title>"), []byte("<title>用户协议 · 捐赠 TomyJan</title>"), 1)
+			b = bytes.Replace(b, []byte(`name="description" content="支持 TomyJan 的开源项目，查看捐赠记录与项目动态。"`), []byte(`name="description" content="了解 Donate 网站、账号、捐赠与支付服务的使用条款。"`), 1)
+		case "privacy":
+			canonicalPath = "/" + routePath
+			b = bytes.Replace(b, []byte("<title>捐赠 TomyJan</title>"), []byte("<title>隐私政策 · 捐赠 TomyJan</title>"), 1)
+			b = bytes.Replace(b, []byte(`name="description" content="支持 TomyJan 的开源项目，查看捐赠记录与项目动态。"`), []byte(`name="description" content="了解 Donate 网站及其登录、支付服务如何处理相关信息。"`), 1)
+		case "admin", "auth/complete":
+			w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+			canonicalPath = ""
+		}
+		const canonicalMarker = `<link rel="canonical" href="https://donate.tomys.top/">`
+		if canonicalPath != "/" {
+			replacement := []byte("")
+			if canonicalPath != "" {
+				replacement = []byte(`<link rel="canonical" href="https://donate.tomys.top` + canonicalPath + `">`)
+			}
+			b = bytes.Replace(b, []byte(canonicalMarker), replacement, 1)
+		}
+	}
 	if strings.HasSuffix(p, ".js") {
 		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
 	} else if strings.HasSuffix(p, ".css") {
@@ -482,6 +508,10 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	} else if strings.HasSuffix(p, ".html") {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	} else if p == "robots.txt" {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	} else if p == "sitemap.xml" {
+		w.Header().Set("Content-Type", "application/xml; charset=utf-8")
+	} else if p == "llms.txt" {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	}
 	if strings.HasPrefix(p, "assets/") {

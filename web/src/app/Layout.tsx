@@ -1,6 +1,6 @@
 import { Check, Languages, LogOut, Monitor, Moon, Settings, Sun, UserRound, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { AdminLoading } from '../components/AdminLoading';
 import { CookieNotice } from '../components/CookieNotice';
@@ -12,6 +12,7 @@ import { BackToTop, ScrollHeader } from '../components/ScrollChrome';
 import type { MenuItem } from '../components/ui';
 import { Avatar, Button, Menu, Modal } from '../components/ui';
 import { COOKIE_NOTICE_KEY, useLocalAcknowledgment } from '../lib/legal';
+import { setCanonical } from '../lib/seo';
 import { useApp } from './context';
 import { useRequestScope } from './useRequestScope';
 import '../styles/legal.css';
@@ -23,6 +24,13 @@ export function Layout() {
   const admin = location.pathname.startsWith('/admin');
   const [binding, setBinding] = useState<{ provider: string; isCurrent: () => boolean } | null>(null);
   const { isCurrent } = useRequestScope('account-binding');
+  useEffect(() => {
+    document.documentElement.lang = app.lang;
+  }, [app.lang]);
+  useEffect(() => {
+    const publicPath = ['/', '/terms', '/privacy'].includes(location.pathname) ? location.pathname : null;
+    setCanonical(publicPath);
+  }, [location.pathname]);
   const [cookieAcknowledged, setCookieAcknowledged] = useLocalAcknowledgment(COOKIE_NOTICE_KEY);
   const themes = [
     ['system', Monitor],

@@ -5,6 +5,7 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/xml"
 	"github.com/TomyJan/Donate/internal/admin"
 	"github.com/TomyJan/Donate/internal/auth"
 	"github.com/TomyJan/Donate/internal/config"
@@ -121,9 +122,19 @@ func setup(t *testing.T) (*Server, http.Handler, *auth.Service) {
 }
 func TestAuthenticationBusinessCodesAndStaticBoundary(t *testing.T) {
 	s, h, a := setup(t)
+	readPublicFile := func(name string) []byte {
+		t.Helper()
+		data, err := os.ReadFile(filepath.Join("..", "..", "web", "public", name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
 	s.Assets = fstest.MapFS{
-		"index.html": {Data: []byte("app")},
-		"robots.txt": {Data: []byte("User-agent: *\nAllow: /\n")},
+		"index.html":  {Data: []byte(`<html><head><title>捐赠 TomyJan</title><meta name="description" content="支持 TomyJan 的开源项目，查看捐赠记录与项目动态。"><link rel="canonical" href="https://donate.tomys.top/"></head><body>app</body></html>`)},
+		"robots.txt":  {Data: readPublicFile("robots.txt")},
+		"sitemap.xml": {Data: readPublicFile("sitemap.xml")},
+		"llms.txt":    {Data: readPublicFile("llms.txt")},
 	}
 	c, e := a.LoginIdentity(context.Background(), auth.Identity{Provider: "oidc", Issuer: "test", Subject: "one"})
 	if e != nil {
@@ -163,13 +174,69 @@ func TestAuthenticationBusinessCodesAndStaticBoundary(t *testing.T) {
 	}
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, httptest.NewRequest("GET", "/", nil))
-	if w.Code != 200 || w.Body.String() != "app" {
+	if w.Code != 200 || !strings.Contains(w.Body.String(), `<link rel="canonical" href="https://donate.tomys.top/">`) || !strings.Contains(w.Body.String(), "app") {
 		t.Fatal("home route", w.Code, w.Body.String())
+	}
+	for _, tc := range []struct{ path, canonical string }{
+		{"/terms", "https://donate.tomys.top/terms"},
+		{"/privacy", "https://donate.tomys.top/privacy"},
+	} {
+		w = httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest("GET", tc.path, nil))
+		if w.Code != 200 || !strings.Contains(w.Body.String(), `href="`+tc.canonical+`"`) || w.Header().Get("X-Robots-Tag") != "" {
+			t.Fatalf("%s metadata route %d %q %q", tc.path, w.Code, w.Header().Get("X-Robots-Tag"), w.Body.String())
+		}
+		if tc.path == "/terms" && (!strings.Contains(w.Body.String(), "<title>用户协议") || !strings.Contains(w.Body.String(), `name="description" content="了解 Donate 网站、账号`)) {
+			t.Fatalf("terms document metadata is missing: %q", w.Body.String())
+		}
+		if tc.path == "/privacy" && (!strings.Contains(w.Body.String(), "<title>隐私政策") || !strings.Contains(w.Body.String(), `name="description" content="了解 Donate 网站及其登录`)) {
+			t.Fatalf("privacy document metadata is missing: %q", w.Body.String())
+		}
+	}
+	for _, route := range []string{"/admin", "/auth/complete"} {
+		w = httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest("GET", route, nil))
+		if w.Code != 200 || w.Header().Get("X-Robots-Tag") != "noindex, nofollow" || strings.Contains(w.Body.String(), `<link rel="canonical"`) {
+			t.Fatalf("%s must not be indexed: status=%d robots=%q body=%q", route, w.Code, w.Header().Get("X-Robots-Tag"), w.Body.String())
+		}
 	}
 	w = httptest.NewRecorder()
 	h.ServeHTTP(w, httptest.NewRequest("GET", "/robots.txt", nil))
-	if w.Code != 200 || w.Body.String() != "User-agent: *\nAllow: /\n" || w.Header().Get("Content-Type") != "text/plain; charset=utf-8" {
+	if w.Code != 200 || !strings.Contains(w.Body.String(), "User-agent: *\nAllow: /") || w.Header().Get("Content-Type") != "text/plain; charset=utf-8" {
 		t.Fatal("robots.txt route", w.Code, w.Header(), w.Body.String())
+	}
+	if strings.Contains(w.Body.String(), "Disallow:") || !strings.Contains(w.Body.String(), "Sitemap: https://donate.tomys.top/sitemap.xml") {
+		t.Fatalf("robots policy or sitemap declaration drifted: %q", w.Body.String())
+	}
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/sitemap.xml", nil))
+	var sitemap struct {
+		XMLName xml.Name `xml:"urlset"`
+		URLs    []struct {
+			Loc string `xml:"loc"`
+		} `xml:"url"`
+	}
+	if w.Code != 200 || w.Header().Get("Content-Type") != "application/xml; charset=utf-8" || xml.Unmarshal(w.Body.Bytes(), &sitemap) != nil {
+		t.Fatalf("invalid sitemap response: status=%d content-type=%q body=%q", w.Code, w.Header().Get("Content-Type"), w.Body.String())
+	}
+	wantURLs := []string{"https://donate.tomys.top/", "https://donate.tomys.top/terms", "https://donate.tomys.top/privacy"}
+	if sitemap.XMLName.Local != "urlset" || len(sitemap.URLs) != len(wantURLs) {
+		t.Fatalf("unexpected sitemap entries: %+v", sitemap)
+	}
+	for i, want := range wantURLs {
+		if sitemap.URLs[i].Loc != want {
+			t.Fatalf("sitemap URL[%d]=%q, want %q", i, sitemap.URLs[i].Loc, want)
+		}
+	}
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/llms.txt", nil))
+	if w.Code != 200 || w.Header().Get("Content-Type") != "text/plain; charset=utf-8" || !strings.HasPrefix(w.Body.String(), "# Donate\n") {
+		t.Fatalf("invalid llms.txt response: status=%d content-type=%q body=%q", w.Code, w.Header().Get("Content-Type"), w.Body.String())
+	}
+	for _, url := range wantURLs {
+		if !strings.Contains(w.Body.String(), url) {
+			t.Errorf("llms.txt is missing public URL %s", url)
+		}
 	}
 }
 func TestClientIPUsesOnlyConfiguredHeader(t *testing.T) {

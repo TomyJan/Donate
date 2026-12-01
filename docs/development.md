@@ -49,6 +49,8 @@ pnpm check:generated
 - Go DTO / 路由描述 → `cmd/contractgen` → `api/openapi.json` → `web/src/generated/api.ts`。
 - `internal/storage/queries.sql` 与迁移 → sqlc → `internal/storage/dbgen`；具体输入见 [`sqlc.yaml`](../sqlc.yaml)。
 - `pnpm --dir web build` → `internal/webassets/dist/`，再由 Go 嵌入；该目录的构建产物不提交。
+- `web/public/robots.txt`、`sitemap.xml` 与 `llms.txt` 是公开发现入口；只列公开、规范 URL。修改页面或公开范围时同步更新，`pnpm check:generated` 会检查必需入口和路由一致性。
+- 爬取策略保持现有全开放规则；`/admin` 与 `/auth/complete` 由页面响应的 `X-Robots-Tag: noindex, nofollow` 排除索引，robots.txt 不承担访问控制。
 - `python docs/design/build.py` → `docs/design/preview/*.html`，这两份视觉基准需要提交。
 
 修改来源后重新生成并审查差异，不手改生成文件。`check:generated` 会实际重新生成，发现漂移时会留下待检查的文件差异。

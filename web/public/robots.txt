@@ -1,4 +1,5 @@
+# The existing policy allows public crawling; this file is not access control.
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /auth/complete
+
+Sitemap: https://donate.tomys.top/sitemap.xml
