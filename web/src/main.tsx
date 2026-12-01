@@ -7,10 +7,12 @@ import { AppProvider } from './app/context';
 import { Layout } from './app/Layout';
 
 const Admin = React.lazy(() => import('./features/Admin').then((m) => ({ default: m.Admin })));
+const CompleteLogin = React.lazy(() =>
+  import('./features/CompleteLogin').then((m) => ({ default: m.CompleteLogin })),
+);
+const LegalPage = React.lazy(() => import('./features/LegalPage').then((m) => ({ default: m.LegalPage })));
 
-import { CompleteLogin } from './features/CompleteLogin';
 import { Home } from './features/Home';
-import { LegalPage } from './features/LegalPage';
 import './styles/shell.css';
 import './styles/home.css';
 import './styles/admin.css';
