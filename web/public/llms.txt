@@ -4,21 +4,21 @@
 
 Base URL: https://donate.tomys.top/
 
-The site is a Go service with an embedded React interface. Public records are fetched from the site API after the page loads. The public list is not a complete accounting export; authenticated records, payment status, and account information are private.
+Donate 是 TomyJan 的公开捐赠站，提供捐赠记录和捐赠服务说明。公开记录不是完整账务导出；认证记录、支付状态和账户信息不属于公开内容。
 
-## Public pages
+## 公开页面
 
-- [Home](https://donate.tomys.top/): Public donation records and the donation form.
-- [Terms](https://donate.tomys.top/terms): Terms for using the site and donation service.
-- [Privacy](https://donate.tomys.top/privacy): Privacy and data handling information.
+- [首页](https://donate.tomys.top/): 公开捐赠记录和捐赠入口。
+- [用户协议](https://donate.tomys.top/terms): 站点和捐赠服务的使用规则。
+- [隐私政策](https://donate.tomys.top/privacy): 隐私与信息处理说明。
 
-## Machine-readable entry points
+## 机器可读入口
 
-- [robots.txt](https://donate.tomys.top/robots.txt): Public crawling rules and sitemap location.
-- [sitemap.xml](https://donate.tomys.top/sitemap.xml): Stable public pages eligible for indexing.
-- [Source repository](https://github.com/TomyJan/Donate): Project source and license.
+- [robots.txt](https://donate.tomys.top/robots.txt): 公开抓取规则和 sitemap 入口。
+- [sitemap.xml](https://donate.tomys.top/sitemap.xml): 允许索引的公开页面清单。
+- [源代码仓库](https://github.com/TomyJan/Donate): 项目源码与许可证。
 
-## Scope and limits
+## 内容边界
 
-- Payment, login, account, administrative, and callback URLs are operational routes and are not public index pages.
-- Site content and third-party resources remain subject to their stated terms.
+- 支付、登录、账户、管理和回调地址属于运行路径，不是公开索引页面。
+- 站点内容和第三方资源仍受各自页面公布的条款约束。
