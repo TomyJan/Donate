@@ -1,5 +1,33 @@
-# The existing policy allows public crawling; this file is not access control.
+# Public pages and their rendering resources are crawlable; robots.txt is not access control.
 User-agent: *
+Allow: /
+
+# Search and indexing crawlers.
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+# Model-training crawlers; the existing public policy allows them.
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# User-requested page retrieval.
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://donate.tomys.top/sitemap.xml

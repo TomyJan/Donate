@@ -2,6 +2,8 @@
 
 > Donate is TomyJan's donation website. It provides a public donation record list and information about the donation service.
 
+Base URL: https://donate.tomys.top/
+
 The site is a Go service with an embedded React interface. Public records are fetched from the site API after the page loads. The public list is not a complete accounting export; authenticated records, payment status, and account information are private.
 
 ## Public pages
@@ -9,9 +11,14 @@ The site is a Go service with an embedded React interface. Public records are fe
 - [Home](https://donate.tomys.top/): Public donation records and the donation form.
 - [Terms](https://donate.tomys.top/terms): Terms for using the site and donation service.
 - [Privacy](https://donate.tomys.top/privacy): Privacy and data handling information.
+
+## Machine-readable entry points
+
+- [robots.txt](https://donate.tomys.top/robots.txt): Public crawling rules and sitemap location.
+- [sitemap.xml](https://donate.tomys.top/sitemap.xml): Stable public pages eligible for indexing.
 - [Source repository](https://github.com/TomyJan/Donate): Project source and license.
 
-## Notes
+## Scope and limits
 
 - Payment, login, account, administrative, and callback URLs are operational routes and are not public index pages.
 - Site content and third-party resources remain subject to their stated terms.
