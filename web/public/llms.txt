@@ -6,7 +6,7 @@ Base URL: https://donate.tomys.top/
 
 Donate 是 TomyJan 的公开捐赠站，提供捐赠记录和捐赠服务说明。公开记录不是完整账务导出；认证记录、支付状态和账户信息不属于公开内容。
 
-## 公开页面
+## Public pages
 
 - [首页](https://donate.tomys.top/): 公开捐赠记录和捐赠入口。
 - [用户协议](https://donate.tomys.top/terms): 站点和捐赠服务的使用规则。
@@ -14,8 +14,8 @@ Donate 是 TomyJan 的公开捐赠站，提供捐赠记录和捐赠服务说明�
 
 ## 机器可读入口
 
-- [robots.txt](https://donate.tomys.top/robots.txt): 公开抓取规则和 sitemap 入口。
-- [sitemap.xml](https://donate.tomys.top/sitemap.xml): 允许索引的公开页面清单。
+- `robots.txt`: 公开抓取规则和 sitemap 入口。
+- `sitemap.xml`: 允许索引的公开页面清单。
 - [源代码仓库](https://github.com/TomyJan/Donate): 项目源码与许可证。
 
 ## 内容边界
