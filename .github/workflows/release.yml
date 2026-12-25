@@ -73,7 +73,7 @@ jobs:
           cd ..
           cp dist/donate-${RELEASE_VERSION}-linux-amd64 dist/donate
           ./dist/donate --version
-          pnpm --dir web exec playwright install --with-deps chromium
+          pnpm --dir web exec playwright install --with-deps --only-shell chromium
           pnpm test:e2e
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
