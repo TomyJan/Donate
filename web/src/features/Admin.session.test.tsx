@@ -184,6 +184,7 @@ async function confirmExport() {
   await openOrders();
   fireEvent.click(screen.getByRole('button', { name: 'Export' }));
   const dialog = await screen.findByRole('dialog', { name: 'Export' });
+  await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Confirm' })).toBeEnabled());
   fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm' }));
   await waitFor(() => expect(finish).toBeTypeOf('function'));
 }
