@@ -100,6 +100,8 @@ beforeEach(() => {
   );
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
+  vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
   vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
     const path = new URL(String(input), 'http://localhost').pathname;
     requests.push(path);
@@ -354,7 +356,7 @@ it('still downloads a confirmed export for the current session', async () => {
   await act(async () => {
     finish?.(new Response('id\norder-one', { headers: { 'Content-Type': 'text/csv' } }));
   });
-  expect(HTMLAnchorElement.prototype.click).toHaveBeenCalledOnce();
+  await waitFor(() => expect(HTMLAnchorElement.prototype.click).toHaveBeenCalledOnce());
 });
 
 it('ignores a successful user action after the administration component is remounted', async () => {
