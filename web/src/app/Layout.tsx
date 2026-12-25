@@ -58,8 +58,8 @@ export function Layout() {
   const version = site?.version;
   const suffix = version?.tag ? '' : `-${version?.commit.slice(0, 7) ?? 'unknown'}`;
   const versionURL = version?.tag
-    ? `https://github.com/TomyJan/Donate/releases/tag/${encodeURIComponent(version.tag)}`
-    : `https://github.com/TomyJan/Donate/commit/${version?.commit ?? ''}`;
+    ? `https://github.com/TomyJans/Donate/releases/tag/${encodeURIComponent(version.tag)}`
+    : `https://github.com/TomyJans/Donate/commit/${version?.commit ?? ''}`;
   return (
     <div id={admin ? 'donate-admin' : 'receipt-refinement'}>
       <div
@@ -144,7 +144,7 @@ export function Layout() {
         </Suspense>
         <footer className="d-footer" data-component="site-footer">
           <span className="footer-version">
-            <a href="https://github.com/TomyJan/Donate" target="_blank" rel="noreferrer">
+            <a href="https://github.com/TomyJans/Donate" target="_blank" rel="noreferrer">
               Donate
             </a>{' '}
             <a href={versionURL} target="_blank" rel="noreferrer">

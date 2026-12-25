@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/config"
-	"github.com/TomyJan/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/order"
 )
 
 var ErrUnavailable = errors.New("易支付暂不可用或返回未知结果")

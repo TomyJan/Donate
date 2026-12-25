@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 // synthetic-city.mmdb contains only a fabricated city record. Its location

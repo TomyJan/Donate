@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/storage"
 	"time"
 )
 

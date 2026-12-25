@@ -184,9 +184,9 @@
     function footer(build = globalThis.DonateDesignBuild) {
       const version = `V${build.version}${build.onTag ? '' : '-' + build.commit.slice(0, 7)}`;
       const url = build.onTag
-        ? `https://github.com/TomyJan/Donate/releases/tag/${encodeURIComponent(build.tag)}`
-        : `https://github.com/TomyJan/Donate/commit/${build.commit}`;
-      return `<footer class="d-footer" data-component="site-footer"><a href="https://github.com/TomyJan/Donate" target="_blank" rel="noopener noreferrer">Donate</a> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(version)}</a></footer>`;
+        ? `https://github.com/TomyJans/Donate/releases/tag/${encodeURIComponent(build.tag)}`
+        : `https://github.com/TomyJans/Donate/commit/${build.commit}`;
+      return `<footer class="d-footer" data-component="site-footer"><a href="https://github.com/TomyJans/Donate" target="_blank" rel="noopener noreferrer">Donate</a> <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(version)}</a></footer>`;
     }
     function mount() {
       for (const cls of ['d-pop-host', 'd-modal-host'])

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/geo"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/geo"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func TestGeoCheckOnlyExposedInAdminDetail(t *testing.T) {

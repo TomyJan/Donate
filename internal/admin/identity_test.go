@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func identityFixture(t *testing.T) (*Service, *auth.Service, string, auth.Credentials, auth.Credentials, *bytes.Buffer) {

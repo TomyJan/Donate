@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"github.com/TomyJan/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/auth"
 	"image"
 	"image/png"
 	"io"

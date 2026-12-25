@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/auth"
 )
 
 func TestQQConfirmationErrorsDoNotInvalidateExistingLogin(t *testing.T) {

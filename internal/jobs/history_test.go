@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/geo"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/geo"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 	"github.com/google/uuid"
 )
 

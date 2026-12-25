@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 // One fabricated record in a real XDB v3 file, built without external data.

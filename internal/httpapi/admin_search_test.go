@@ -10,8 +10,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/order"
 )
 
 func adminSearchResponse(h http.Handler, s *Server, administrator auth.Credentials, resource, search string) *httptest.ResponseRecorder {

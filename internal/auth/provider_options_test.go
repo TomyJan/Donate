@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 func configuredAuth(t *testing.T, values map[string]string) *Service {

@@ -11,11 +11,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/geo"
-	"github.com/TomyJan/Donate/internal/observability"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/payment"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/geo"
+	"github.com/TomyJans/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/payment"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 type Gateway interface {

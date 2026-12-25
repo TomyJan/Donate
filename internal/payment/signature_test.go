@@ -8,7 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/hex"
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 	"maps"
 	"testing"
 	"time"

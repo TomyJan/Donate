@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 // Only the metadata type changes; the search tree and all records remain valid.

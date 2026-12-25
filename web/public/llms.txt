@@ -16,7 +16,7 @@ Donate 是 TomyJan 的公开捐赠站，提供捐赠记录和捐赠服务说明�
 
 - `robots.txt`: 公开抓取规则和 sitemap 入口。
 - `sitemap.xml`: 允许索引的公开页面清单。
-- [源代码仓库](https://github.com/TomyJan/Donate): 项目源码与许可证。
+- [源代码仓库](https://github.com/TomyJans/Donate): 项目源码与许可证。
 
 ## 内容边界
 

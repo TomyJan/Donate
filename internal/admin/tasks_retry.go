@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func (s *Service) RetryTasks(ctx context.Context, actor string, ids []string, key, requestID string) (TaskRetryResult, error) {

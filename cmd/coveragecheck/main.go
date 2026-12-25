@@ -23,7 +23,7 @@ var critical = []struct{ file, name string }{
 }
 
 func check(report string) error {
-	pattern := regexp.MustCompile("(?m)^github.com/TomyJan/Donate/(.*[.]go):[0-9]+:[[:space:]]+([[:alnum:]_]+)[[:space:]]+([0-9.]+)%")
+	pattern := regexp.MustCompile("(?m)^github.com/TomyJans/Donate/(.*[.]go):[0-9]+:[[:space:]]+([[:alnum:]_]+)[[:space:]]+([0-9.]+)%")
 	values := map[string]float64{}
 	for _, match := range pattern.FindAllStringSubmatch(report, -1) {
 		value, e := strconv.ParseFloat(match[3], 64)

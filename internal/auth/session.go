@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/config"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 var (

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func TestAuditTargetSortUsesTaskResourceAcrossPages(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/auth"
 )
 
 func TestSessionRenewSetsCookieOnlyWhenExpiryChanges(t *testing.T) {

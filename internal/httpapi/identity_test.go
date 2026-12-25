@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/auth"
 )
 
 func httpIdentityFixture(t *testing.T) (*Server, http.Handler, auth.Credentials, auth.Credentials, auth.Credentials) {

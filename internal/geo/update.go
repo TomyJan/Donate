@@ -17,8 +17,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/TomyJan/Donate/internal/config"
-	"github.com/TomyJan/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/observability"
 	"github.com/lionsoul2014/ip2region/binding/golang/xdb"
 	"github.com/oschwald/maxminddb-golang/v2"
 )

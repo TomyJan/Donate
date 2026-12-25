@@ -3,9 +3,9 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
-	"github.com/TomyJan/Donate/internal/admin"
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/admin"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/order"
 	"net/http"
 	"net/http/httptest"
 	"strings"

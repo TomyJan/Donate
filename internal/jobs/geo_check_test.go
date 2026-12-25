@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/geo"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/geo"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func TestGeoCheckPersistsConflictAndPreservesSnapshot(t *testing.T) {

@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/config"
-	"github.com/TomyJan/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/observability"
 	"github.com/oschwald/maxminddb-golang/v2"
 	"golang.org/x/sync/singleflight"
 	"golang.org/x/text/encoding/simplifiedchinese"

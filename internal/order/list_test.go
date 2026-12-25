@@ -3,7 +3,7 @@ package order
 import (
 	"context"
 	"encoding/json"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/storage"
 	"strings"
 	"testing"
 	"time"

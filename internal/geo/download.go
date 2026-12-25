@@ -7,7 +7,7 @@ import (
 	"compress/gzip"
 	"context"
 	"errors"
-	"github.com/TomyJan/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/observability"
 	"io"
 	"net/http"
 	"os"

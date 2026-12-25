@@ -9,7 +9,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 const MaxBrowserCookies = 16

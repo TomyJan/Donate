@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 func TestStartupWithoutConfigGeneratesExampleAndStops(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func runnerReadFixture(t *testing.T, kind string) (*Runner, Job, *time.Time) {

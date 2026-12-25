@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/config"
-	"github.com/TomyJan/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/order"
 )
 
 func TestGatewayFailureIdentifiesCauseWithoutLeakingResponse(t *testing.T) {

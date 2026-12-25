@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 	"github.com/lionsoul2014/ip2region/binding/golang/xdb"
 )
 

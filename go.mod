@@ -1,4 +1,4 @@
-module github.com/TomyJan/Donate
+module github.com/TomyJans/Donate
 
 go 1.27.5
 

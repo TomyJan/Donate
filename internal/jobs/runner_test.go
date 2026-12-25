@@ -3,8 +3,8 @@ package jobs
 import (
 	"context"
 	"fmt"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 	"io"
 	"log/slog"
 	"path/filepath"

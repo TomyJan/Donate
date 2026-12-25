@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 // seedTaskQueue runs before the app starts, against the newly created temporary

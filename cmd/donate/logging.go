@@ -7,8 +7,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/observability"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func logStorageFailure(log *slog.Logger, err error, operation, path string, started time.Time) {

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func (s *Server) sessionCookieName(id string) string { return s.sessionName() + "_" + id }

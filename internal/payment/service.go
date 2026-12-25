@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/observability"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 type Service struct {

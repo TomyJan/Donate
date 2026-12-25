@@ -14,7 +14,7 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/auth"
 )
 
 // The intermediary deliberately shares explicitly public responses, including

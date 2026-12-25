@@ -3,8 +3,8 @@ package jobs
 import (
 	"context"
 	"errors"
-	"github.com/TomyJan/Donate/internal/config"
-	"github.com/TomyJan/Donate/internal/geo"
+	"github.com/TomyJans/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/geo"
 	"io"
 	"log/slog"
 	"net/http"
@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func TestLibraryJobPersistsAndRunsWithoutOrder(t *testing.T) {

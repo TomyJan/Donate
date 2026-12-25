@@ -8,9 +8,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/observability"
-	"github.com/TomyJan/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/order"
 )
 
 // Persisted SQL errors can contain target data or credentials. Log only a

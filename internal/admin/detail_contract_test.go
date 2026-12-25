@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/jobs"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/jobs"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func TestDetailProvincePrivacyAndCompleteManualRequestHistory(t *testing.T) {

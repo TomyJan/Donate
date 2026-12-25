@@ -4,7 +4,7 @@
 
 ## 部署
 
-从 [Releases](https://github.com/TomyJan/Donate/releases) 下载 Linux amd64 二进制和 `SHA256SUMS.txt`，在同一目录执行：
+从 [Releases](https://github.com/TomyJans/Donate/releases) 下载 Linux amd64 二进制和 `SHA256SUMS.txt`，在同一目录执行：
 
 ```sh
 sha256sum --check SHA256SUMS.txt

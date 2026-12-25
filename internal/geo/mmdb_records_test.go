@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 // The replacement has the same encoded length and a valid MMDB data type,

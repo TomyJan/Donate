@@ -9,7 +9,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 func TestXDBIntervalUpdatesPreserveWorkingLibrary(t *testing.T) {

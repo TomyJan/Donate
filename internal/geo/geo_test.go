@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 type freshLocator interface {

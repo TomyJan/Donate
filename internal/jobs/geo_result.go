@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/geo"
-	"github.com/TomyJan/Donate/internal/order"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/geo"
+	"github.com/TomyJans/Donate/internal/order"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func (r *Runner) saveGeoResult(ctx context.Context, j Job, o order.Order, p geo.Location, saveLocation, refresh bool) error {

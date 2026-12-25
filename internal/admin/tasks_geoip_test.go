@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func taskGeoIP(t *testing.T, s *Service, resource, status string) string {

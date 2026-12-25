@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/TomyJan/Donate/internal/observability"
+	"github.com/TomyJans/Donate/internal/observability"
 )
 
 type taskTrace struct{ jobID, orderID, requestID string }

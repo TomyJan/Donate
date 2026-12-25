@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/storage"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/storage"
 )
 
 func TestLateUnusableSessionResponsesPreserveNewLogin(t *testing.T) {

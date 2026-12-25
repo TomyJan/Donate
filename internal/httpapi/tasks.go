@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/TomyJan/Donate/internal/admin"
-	"github.com/TomyJan/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/admin"
+	"github.com/TomyJans/Donate/internal/auth"
 )
 
 type TaskRetryInput struct {

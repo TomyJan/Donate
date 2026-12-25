@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TomyJan/Donate/internal/auth"
-	"github.com/TomyJan/Donate/internal/config"
+	"github.com/TomyJans/Donate/internal/auth"
+	"github.com/TomyJans/Donate/internal/config"
 )
 
 func TestBrowserCanonicalOriginStartsLoginAndAcceptsAuthenticatedPOST(t *testing.T) {
